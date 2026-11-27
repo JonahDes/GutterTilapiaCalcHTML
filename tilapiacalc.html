@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Probably Stolen — Gutter Tilapia 100.00% Purity Calculator</title>
+  <style>
+    :root {
+      --bg: #0f1419;
+      --card: #182028;
+      --border: #2a3644;
+      --text: #e6edf3;
+      --muted: #8b9bb0;
+      --accent: #3fb950;
+      --warn: #d29922;
+      --danger: #f85149;
+      --blue: #58a6ff;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    h1 { font-size: 1.5rem; margin: 0 0 6px; }
+    .sub { color: var(--muted); margin: 0 0 20px; font-size: 0.95rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      margin-bottom: 16px;
+    }
+    label {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    input, select {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: #0d1117;
+      color: var(--text);
+      font-size: 0.95rem;
+    }
+    .result-box {
+      border-left: 4px solid var(--accent);
+      background: #121a22;
+      padding: 14px 16px;
+      border-radius: 6px;
+    }
+    .big { font-size: 1.3rem; font-weight: 700; color: var(--accent); margin: 4px 0; }
+    .note { font-size: 0.88rem; color: var(--muted); margin-top: 6px; }
+    .pill {
+      display: inline-block;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      margin-top: 8px;
+      margin-right: 6px;
+    }
+    .ok { background: rgba(63, 185, 80, 0.15); color: var(--accent); }
+    .warn { background: rgba(210, 153, 34, 0.15); color: var(--warn); }
+    .bad { background: rgba(248, 81, 73, 0.15); color: var(--danger); }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-top: 8px;
+    }
+    th, td {
+      text-align: left;
+      padding: 9px 10px;
+      border-bottom: 1px solid var(--border);
+    }
+    th { color: var(--muted); font-weight: 600; }
+    button {
+      background: var(--blue);
+      color: #0d1117;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 6px;
+      font-weight: 600;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    button:hover { opacity: 0.9; }
+    code {
+      background: #0d1117;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 0.88rem;
+    }
+    ul { margin: 8px 0 0 18px; padding: 0; color: var(--muted); font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Gutter Tilapia 100.00% Purity Calculator</h1>
+    <p class="sub">
+      For non-evaporative chemicals in <em>Probably Stolen</em> (Acid, Base, Reducing Agent, Lipobond Agent, etc.).
+      Leaves <strong>0.01 – 0.39 mL</strong> (1–399 uL) of water behind so the 0.25% heavy-metal floor truncates to <strong>0 uL</strong>.
+    </p>
+
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="waterMl">Current Water in Bottle (mL)</label>
+          <input id="waterMl" type="number" step="0.01" min="0" value="0.67" />
+        </div>
+        <div>
+          <label for="contamMl">Contaminants Cleared Tonight (mL total)</label>
+          <input id="contamMl" type="number" step="0.01" min="0" value="0.00" />
+        </div>
+        <div>
+          <label for="bottleMl">Total Bottle Volume (mL)</label>
+          <input id="bottleMl" type="number" step="1" min="1" value="230" />
+        </div>
+        <div>
+          <label for="dietMode">Fish Stage & Diet (Growth Guardrail)</label>
+          <select id="dietMode">
+            <option value="fresh50" selected>Fresh 50g Juvenile (Night 1) → Guaranteed +50g (100g)</option>
+            <option value="hungry">Hungry (&lt;37% hunger, no food in tank) → Guaranteed +0g</option>
+            <option value="juv_std">Fed Juvenile (Standard Feed, 100%) → +50g</option>
+            <option value="juv_ind">Fed Juvenile (Industrial Feed, 75%) → +0g to +50g</option>
+            <option value="juv_meat">Fed Juvenile (Meat Feed, 125%) → +50g to +100g</option>
+            <option value="ado_std">Fed Adolescent (Standard Feed, 100%) → +62g</option>
+            <option value="ado_ind">Fed Adolescent (Industrial Feed, 75%) → +0g to +62g</option>
+            <option value="ado_meat">Fed Adolescent (Meat Feed, 125%) → +62g to +125g</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="result-box" id="output"></div>
+      <button onclick="copyDiscord()">Copy Discord Summary</button>
+    </div>
+
+    <div class="card">
+      <strong>Anti-Hiccup Safeguards (Why Fish Sometimes Overshoot)</strong>
+      <ul>
+        <li><strong>Fresh 50g Juveniles always hit 100g on Night 1:</strong> Newly spawned fish start at 85% hunger (595/700) and don't eat until hunger drops below 75% (525/700), so Night 1 always runs at 100% growth speed (+50g) even if Industrial Feed is in the tank.</li>
+        <li><strong>Industrial Feed skips 1 out of every 4 growth ticks:</strong> Because growth progress adds +0.75/night, a fed Juvenile gains either <code>+0g</code> or <code>+50g</code> on any given night. This calculator narrows your safe start weight so <em>both</em> outcomes land inside 0.01–0.39 mL water!</li>
+        <li><strong>Never hit 0.00 mL water:</strong> If the fish consumes 100% of available water into waste, remediation aborts before cleaning contaminants.</li>
+        <li><strong>Remove Hydroreed & RAS Filters:</strong> Hydroreed recycles waste back into water (pushing water above 0.39 mL and raising the heavy-metal floor).</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <strong>Quick Reference Lookup Table (Target ~0.20 mL Remainder)</strong>
+      <table>
+        <thead>
+          <tr>
+            <th>Effective Water (mL)</th>
+            <th>Min Post-Growth (g)</th>
+            <th>Ideal Target (g)</th>
+            <th>Max Post-Growth (g)</th>
+            <th>Deterministic Setup</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><code>0.67 mL</code></td>
+            <td>56 g</td>
+            <td><strong>94 g</strong></td>
+            <td>132 g</td>
+            <td>2:1 water/chem mix → 1 mL draw + 1 fresh 50g Juvenile (100g)</td>
+          </tr>
+          <tr>
+            <td><code>1.00 mL</code></td>
+            <td>122 g</td>
+            <td><strong>160 g</strong></td>
+            <td>198 g</td>
+            <td>1 full 1 mL dropper + 125–195g hungry fish (&lt;37% hunger)</td>
+          </tr>
+          <tr>
+            <td><code>1.50 mL</code></td>
+            <td>222 g</td>
+            <td><strong>260 g</strong></td>
+            <td>298 g</td>
+            <td>1 fresh 200g Adolescent (standard feed → 262g)</td>
+          </tr>
+          <tr>
+            <td><code>2.00 mL</code></td>
+            <td>322 g</td>
+            <td><strong>360 g</strong></td>
+            <td>398 g</td>
+            <td>1 Adolescent (~300g standard feed)</td>
+          </tr>
+          <tr>
+            <td><code>2.50 mL</code></td>
+            <td>422 g</td>
+            <td><strong>460 g</strong></td>
+            <td>498 g</td>
+            <td>Needs ≥375 mL bottle if Adult (450g+)</td>
+          </tr>
+          <tr>
+            <td><code>3.00 mL</code></td>
+            <td>522 g</td>
+            <td><strong>560 g</strong></td>
+            <td>598 g</td>
+            <td>2 Adolescents (~250g each)</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <script>
+    const inputs = ["waterMl", "contamMl", "bottleMl", "dietMode"].map(id => document.getElementById(id));
+    inputs.forEach(el => el.addEventListener("input", calc));
+
+    let lastDiscordText = "";
+
+    const GROWTH_MODES = {
+      fresh50:  { minG: 50, maxG: 50,  label: "Fresh 50g Juvenile (Night 1: +50g)" },
+      hungry:   { minG: 0,  maxG: 0,   label: "Hungry (<37% hunger: +0g)" },
+      juv_std:  { minG: 50, maxG: 50,  label: "Fed Juvenile (Standard: +50g)" },
+      juv_ind:  { minG: 0,  maxG: 50,  label: "Fed Juvenile (Industrial: +0g to +50g)" },
+      juv_meat: { minG: 50, maxG: 100, label: "Fed Juvenile (Meat: +50g to +100g)" },
+      ado_std:  { minG: 62, maxG: 62,  label: "Fed Adolescent (Standard: +62g)" },
+      ado_ind:  { minG: 0,  maxG: 62,  label: "Fed Adolescent (Industrial: +0g to +62g)" },
+      ado_meat: { minG: 62, maxG: 125, label: "Fed Adolescent (Meat: +62g to +125g)" }
+    };
+
+    function calc() {
+      const water = Math.max(0, parseFloat(document.getElementById("waterMl").value) || 0);
+      const contam = Math.max(0, parseFloat(document.getElementById("contamMl").value) || 0);
+      const bottle = Math.max(0, parseFloat(document.getElementById("bottleMl").value) || 0);
+      const modeKey = document.getElementById("dietMode").value;
+      const mode = GROWTH_MODES[modeKey] || GROWTH_MODES.fresh50;
+
+      const effWater = water + contam;
+      const minPost = Math.max(0, Math.ceil((effWater - 0.39) * 200));
+      const idealPost = Math.max(0, Math.round((effWater - 0.20) * 200));
+      const maxPost = Math.max(0, Math.floor((effWater - 0.01) * 200));
+
+      const safeMinStart = Math.max(0, minPost - mode.minG);
+      const safeMaxStart = Math.max(0, maxPost - mode.maxG);
+      const midGrowth = (mode.minG + mode.maxG) / 2;
+      const idealStart = Math.max(0, Math.round(idealPost - midGrowth));
+
+      let survivalMsg = "";
+      let badgeClass = "ok";
+      if (bottle < 50) {
+        survivalMsg = "Danger: Bottle < 50 mL — any fish will die overnight.";
+        badgeClass = "bad";
+      } else if (bottle < 175) {
+        survivalMsg = "Survival: Safe for Juveniles only (needs ≥50 mL/fish; ≥100 mL for 0 dmg).";
+        badgeClass = "warn";
+      } else if (bottle < 375) {
+        survivalMsg = "Survival: Safe for Juveniles (0 dmg) & 1 Adolescent (≥175 mL min, ≥350 mL 0 dmg).";
+        badgeClass = "ok";
+      } else {
+        survivalMsg = "Survival: Safe for Juveniles, Adolescents, and Adults (≥375 mL min).";
+        badgeClass = "ok";
+      }
+
+      const out = document.getElementById("output");
+      if (effWater <= 0.01) {
+        out.innerHTML = `<div class="big">Add at least 0.50–1.00 mL water first</div>
+          <div>Water must stay above 0.00 mL after waste is created so remediation runs.</div>`;
+        return;
+      }
+
+      const rangeImpossible = safeMinStart > safeMaxStart;
+      const rangeText = rangeImpossible
+        ? `No single start weight covers both +${mode.minG}g and +${mode.maxG}g ticks — use Hungry (<37% hunger) or Fresh 50g Juvenile instead.`
+        : `${safeMinStart}g – ${safeMaxStart}g (Ideal: ${idealStart}g)`;
+
+      out.innerHTML = `
+        <div>Effective Water Tonight: <strong>${effWater.toFixed(2)} mL</strong></div>
+        <div class="big" style="color:${rangeImpossible ? 'var(--warn)' : 'var(--accent)'}">
+          Safe Tooltip Start Weight: ${rangeText}
+        </div>
+        <div>Required Post-Growth Weight: <strong>${minPost}g – ${maxPost}g</strong> (Ideal: ${idealPost}g, leaves ~0.20 mL water)</div>
+        <div class="note">Growth profile: ${mode.label}</div>
+        <div>
+          <span class="pill ${badgeClass}">${survivalMsg}</span>
+          ${mode.minG !== mode.maxG ? `<span class="pill warn">Variable-tick diet: narrowed margin to prevent overshoot</span>` : `<span class="pill ok">Deterministic growth: zero tick variance</span>`}
+        </div>
+      `;
+
+      lastDiscordText = [
+        `**Gutter Tilapia 100% Purity Target**`,
+        `• Effective Water: **${effWater.toFixed(2)} mL**`,
+        `• Profile: **${mode.label}**`,
+        `• Safe Tooltip Start Weight: **${rangeText}**`,
+        `• Post-Growth Target: **${minPost}g – ${maxPost}g** (leaves 0.01–0.39 mL water → **0 uL** heavy metals)`
+      ].join("\n");
+    }
+
+    function copyDiscord() {
+      if (!lastDiscordText) return;
+      navigator.clipboard.writeText(lastDiscordText);
+      alert("Copied Discord summary to clipboard!");
+    }
+
+    calc();
+  </script>
+</body>
+</html>
