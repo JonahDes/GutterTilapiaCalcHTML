@@ -14,7 +14,7 @@ By leaving **0.01 – 0.39 mL (1–399 uL)** of water behind on your final night
 ### Quick 3-Step 100.00% Pure Reagent Guide
 
 1. **Bulk Clean (2–3 Nights)**
-   * Pour **250 mL** of your contaminated chemical into an empty RAS bottle + **1.00 mL water (even Rust Water works)** to kickstart cleaning *(no Hydroreed, no water filter)*.
+   * Pour **250 mL** of your contaminated chemical into an empty fish tank (and, if your tank has water in it, you can equip it to move it to the drain to empty it.) + **1.00 mL water (even Rust Water works)** to kickstart cleaning *(no Hydroreed, no water filter)*.
    * Add **1 Adolescent Gutter Tilapia** (`200g–350g`) and sleep 2–3 nights until Heavy Metals and Chem Contaminants are both under **0.25 mL**.
 
 2. **Zero-Out Night (1 Night)**
